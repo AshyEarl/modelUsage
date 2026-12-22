@@ -424,6 +424,36 @@ mod tests {
     }
 
     #[test]
+    fn has_sonnet_5_6_official_prices() {
+        let prices = load_bundled_prices().unwrap();
+        let price = prices
+            .models
+            .get("sonnet-5-6")
+            .unwrap_or_else(|| panic!("missing model: sonnet-5-6"));
+        assert_eq!(price.input_cost_per_mtoken, 2.0);
+        assert_eq!(price.output_cost_per_mtoken, 10.0);
+        assert_eq!(price.cache_write_5m_cost_per_mtoken, Some(2.5));
+        assert_eq!(price.cache_write_1h_cost_per_mtoken, Some(4.0));
+        assert_eq!(price.cache_read_cost_per_mtoken, Some(0.1));
+        assert!(price.long_context.is_none());
+    }
+
+    #[test]
+    fn has_opus_5_6_official_prices() {
+        let prices = load_bundled_prices().unwrap();
+        let price = prices
+            .models
+            .get("opus-5-6")
+            .unwrap_or_else(|| panic!("missing model: opus-5-6"));
+        assert_eq!(price.input_cost_per_mtoken, 4.0);
+        assert_eq!(price.output_cost_per_mtoken, 20.0);
+        assert_eq!(price.cache_write_5m_cost_per_mtoken, Some(5.0));
+        assert_eq!(price.cache_write_1h_cost_per_mtoken, Some(8.0));
+        assert_eq!(price.cache_read_cost_per_mtoken, Some(0.2));
+        assert!(price.long_context.is_none());
+    }
+
+    #[test]
     fn has_haiku_5_5_official_prices() {
         let prices = load_bundled_prices().unwrap();
         let price = prices
@@ -504,12 +534,14 @@ mod tests {
             ("sonnet-4-5", 6.0),
             ("sonnet-4-6", 6.0),
             ("sonnet-5-5", 4.0),
+            ("sonnet-5-6", 4.0),
             ("opus-4-5", 10.0),
             ("opus-4-6", 10.0),
             ("opus-4-7", 10.0),
             ("opus-4-8", 10.0),
             ("opus-5", 10.0),
             ("opus-5-5", 8.0),
+            ("opus-5-6", 8.0),
             ("fable-5-2", 16.0),
             ("fable-5-1", 20.0),
         ] {

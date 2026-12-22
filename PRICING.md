@@ -105,6 +105,8 @@ As of **2026-11-09**, `fable-5-2` (Claude Fable 5.2) was added from the official
 
 As of **2026-11-20**, `haiku-5-5` (Claude Haiku 5.5) was added from the official Claude API pricing. Unlike other Claude models it is priced by prompt length: prompts up to 100K tokens pay input $0.10, output $0.50, 5m cache write $0.125, 1h cache write $0.20, cache read $0.01 per MTok, and every rate is 5x for prompts over 100K tokens. The over-100K tier is modeled with the `long_context` multipliers (input/cache 5x, output 5x). Prompt length counts all input tokens including cache reads and writes, and is classified per message before daily aggregation. Claude parser version 6 invalidates older Claude file caches so existing Haiku 5.5 rows pick up the tier split.
 
+As of **2026-12-22**, `opus-5-6` (Claude Opus 5.6) and `sonnet-5-6` (Claude Sonnet 5.6) were added from the official Claude API pricing. Both keep their 5.5 predecessors' rates: `opus-5-6` input $4, output $20, 5m cache write $5, 1h cache write $8, cache read $0.20; `sonnet-5-6` input $2, output $10, 5m cache write $2.50, 1h cache write $4, cache read $0.10 per MTok (cache hits are 0.05x base input on both). Both include the full 1M context at standard pricing, so no `long_context` tier is set. Opus 5.6 fast mode ($8/$40) is not modeled separately.
+
 As of **2026-06-09**, Kimi, MiniMax, and GLM pricing was manually verified from:
 
 - Kimi K2.6 pricing  
@@ -134,12 +136,14 @@ As of **2026-07-09**, `glm-5.2` (new) was added from the official BigModel prici
 - `sonnet-4-6`
 - `sonnet-5` (standard pricing: $3/$15/$3.75/$6/$0.3)
 - `sonnet-5-5`
+- `sonnet-5-6`
 - `opus-4-5`
 - `opus-4-6`
 - `opus-4-7`
 - `opus-4-8`
 - `opus-5`
 - `opus-5-5`
+- `opus-5-6`
 
 ### OpenAI / Codex
 
